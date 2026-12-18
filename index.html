@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Dino Land 🦕 — a dinosaur playground</title>
+  <meta name="description" content="Hatch, feed and play with friendly dinosaurs in a playground with slides, swings, a water park and a trampoline." />
+  <meta name="theme-color" content="#fcc419" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦕</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header id="topbar">
+    <div class="logo">🦕 <span>Dino Land</span></div>
+    <nav id="zones" aria-label="Go to"></nav>
+    <div class="tools">
+      <span class="count" title="Dinos in the park">🦖 <b id="count">0/16</b></span>
+      <button id="btn-speed" class="tool" title="How fast dinos get hungry"></button>
+      <button id="btn-music" class="tool" title="Music on/off"><span>🎵</span><small>Music</small></button>
+      <button id="btn-voice" class="tool" title="Talking on/off"><span>🗣️</span><small>Voice</small></button>
+      <button id="btn-book" class="tool" title="Dino Book"><span>📖</span><small>Dino Book</small></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="stage">
+      <div id="viewport"><div id="world-wrap"><div id="world"></div></div></div>
+      <div id="sun" class="sun" role="button" aria-label="Sun">
+        <svg viewBox="0 0 120 120" width="100%" height="100%">
+          <g class="rays">
+            <circle cx="60" cy="60" r="56" fill="#ffe066" opacity=".35"/>
+            <g stroke="#fab005" stroke-width="7" stroke-linecap="round">
+              <path d="M60 4 V18 M60 102 V116 M4 60 H18 M102 60 H116 M20 20 L30 30 M90 90 L100 100 M100 20 L90 30 M20 100 L30 90"/>
+            </g>
+          </g>
+          <circle cx="60" cy="60" r="34" fill="#ffd43b" stroke="#3b2f2f" stroke-width="4"/>
+          <path d="M46 56 q4 -6 8 0 M66 56 q4 -6 8 0" stroke="#3b2f2f" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M48 68 q12 12 24 0" stroke="#3b2f2f" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <ellipse cx="42" cy="66" rx="5" ry="3" fill="#ff8fab"/><ellipse cx="78" cy="66" rx="5" ry="3" fill="#ff8fab"/>
+        </svg>
+      </div>
+      <button id="arrow-left" class="arrow" aria-label="Look left">◀</button>
+      <button id="arrow-right" class="arrow" aria-label="Look right">▶</button>
+      <div id="toast" aria-live="polite"></div>
+    </section>
+
+    <aside id="panel">
+      <button id="panel-close" aria-label="Close">✕</button>
+      <div id="panel-body"></div>
+    </aside>
+  </main>
+
+  <footer id="tray">
+    <div class="tray-group">
+      <div class="tray-title">🍽️ Food</div>
+      <div id="food-tray"></div>
+    </div>
+    <div class="tray-group grow">
+      <div class="tray-title">🥚 Add a dino — tap, or drag it into the park</div>
+      <div id="dino-tray"></div>
+    </div>
+  </footer>
+
+  <div id="start">
+    <div class="start-card">
+      <div class="start-dinos" id="start-dinos"></div>
+      <h1>Dino Land</h1>
+      <p>Hatch, feed and play with dinosaurs!</p>
+      <button id="play-btn">▶ Let's Play!</button>
+      <button id="new-btn" class="link-btn" hidden>🔄 Start a new park</button>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/dino.js"></script>
+  <script src="js/activities.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
